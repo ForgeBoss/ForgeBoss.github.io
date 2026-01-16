@@ -1,0 +1,2702 @@
+[
+  {
+    "id": 1,
+    "question": "What is the primary purpose of dbt's ref() function?",
+    "options": [
+      "To create database references for external tables",
+      "To establish dependencies between models and ensure correct build order",
+      "To reference configuration files in the dbt project",
+      "To link documentation to models"
+    ],
+    "correct": 1,
+    "explanation": "The ref() function establishes dependencies between models, allowing dbt to build the DAG and execute models in the correct order. It also handles cross-database references automatically."
+  },
+  {
+    "id": 2,
+    "question": "Which materialization strategy creates a table that is rebuilt from scratch on each dbt run?",
+    "options": [
+      "Incremental",
+      "View",
+      "Table",
+      "Ephemeral"
+    ],
+    "correct": 2,
+    "explanation": "The 'table' materialization drops and recreates the table on each run, making it suitable for smaller datasets where full refreshes are acceptable."
+  },
+  {
+    "id": 3,
+    "question": "In dbt, what is the purpose of the source() function?",
+    "options": [
+      "To compile source code into SQL",
+      "To reference raw data tables and establish source freshness checks",
+      "To create source control branches",
+      "To generate source documentation automatically"
+    ],
+    "correct": 1,
+    "explanation": "The source() function references raw data tables defined in sources.yml files, enabling source freshness checks and lineage tracking from raw data to models."
+  },
+  {
+    "id": 4,
+    "question": "What does the command 'dbt test' do?",
+    "options": [
+      "Tests database connectivity only",
+      "Runs data quality tests defined in schema.yml and custom test SQL files",
+      "Tests the dbt installation",
+      "Validates YAML syntax"
+    ],
+    "correct": 1,
+    "explanation": "dbt test executes all tests including generic tests (unique, not_null, etc.) and singular tests (custom SQL queries) to validate data quality."
+  },
+  {
+    "id": 5,
+    "question": "Which file contains project-level configurations like model paths and target database settings?",
+    "options": [
+      "profiles.yml",
+      "dbt_project.yml",
+      "schema.yml",
+      "packages.yml"
+    ],
+    "correct": 1,
+    "explanation": "dbt_project.yml contains project-level settings including name, version, model paths, and default materializations. profiles.yml contains connection credentials separately."
+  },
+  {
+    "id": 6,
+    "question": "What is an incremental model in dbt?",
+    "options": [
+      "A model that only processes new or changed records since the last run",
+      "A model that incrementally increases in size",
+      "A model that runs in incremental time intervals",
+      "A model that gradually improves performance"
+    ],
+    "correct": 0,
+    "explanation": "Incremental models only transform new or updated records since the last run using is_incremental() logic, making them efficient for large datasets."
+  },
+  {
+    "id": 7,
+    "question": "What is the purpose of the dbt_utils package?",
+    "options": [
+      "It contains utility macros for common transformations and tests",
+      "It manages database utilities and connections",
+      "It provides utilities for package management",
+      "It contains debugging utilities"
+    ],
+    "correct": 0,
+    "explanation": "dbt_utils is a popular package providing reusable macros for common patterns like date spine generation, surrogate key creation, and additional generic tests."
+  },
+  {
+    "id": 8,
+    "question": "Which command would you use to build only models that are downstream of a specific model?",
+    "options": [
+      "dbt run --models model_name+",
+      "dbt run --models +model_name",
+      "dbt run --downstream model_name",
+      "dbt run --select model_name.*"
+    ],
+    "correct": 0,
+    "explanation": "The '+' suffix (model_name+) selects the specified model and all downstream dependencies. The prefix (+model_name) selects upstream dependencies."
+  },
+  {
+    "id": 9,
+    "question": "What is the purpose of ephemeral materialization?",
+    "options": [
+      "To create temporary tables that exist only during execution",
+      "To create CTEs that are interpolated into dependent models as subqueries",
+      "To create tables that expire after a set time",
+      "To create views that refresh periodically"
+    ],
+    "correct": 1,
+    "explanation": "Ephemeral models are not built in the database but are interpolated as CTEs in dependent models, reducing database objects while maintaining modularity."
+  },
+  {
+    "id": 10,
+    "question": "In a schema.yml file, what does the 'tests' key allow you to define?",
+    "options": [
+      "Performance benchmarks for models",
+      "Generic data quality tests like unique, not_null, relationships, and accepted_values",
+      "Unit tests for SQL logic",
+      "Integration tests for the entire project"
+    ],
+    "correct": 1,
+    "explanation": "The tests key in schema.yml defines generic tests that validate data quality constraints on columns, ensuring data meets expected standards."
+  },
+  {
+    "id": 11,
+    "question": "What does 'dbt docs generate' create?",
+    "options": [
+      "API documentation for dbt packages",
+      "A static website with project documentation, lineage graphs, and model descriptions",
+      "Code documentation comments",
+      "Database schema documentation"
+    ],
+    "correct": 1,
+    "explanation": "dbt docs generate creates a static documentation site with lineage DAG, model descriptions, column details, and test results that can be served with 'dbt docs serve'."
+  },
+  {
+    "id": 12,
+    "question": "What is the purpose of snapshots in dbt?",
+    "options": [
+      "To take backups of the database",
+      "To implement Type 2 Slowly Changing Dimensions and track historical changes",
+      "To create point-in-time views of data",
+      "To capture performance metrics"
+    ],
+    "correct": 1,
+    "explanation": "Snapshots implement SCD Type 2, tracking historical changes to mutable tables by recording when records were valid, enabling historical analysis."
+  },
+  {
+    "id": 13,
+    "question": "In dbt, what feature enables adapter-specific implementations of a macro (e.g., different SQL for Snowflake vs BigQuery)?",
+    "options": [
+      "config.dispatch",
+      "adapter.dispatch()",
+      "ref_dispatch()",
+      "cross_db()"
+    ],
+    "correct": 1,
+    "explanation": "dbt supports adapter-specific macro implementations via dispatching. adapter.dispatch() allows dbt to resolve the correct macro implementation for the active adapter (warehouse)."
+  },
+  {
+    "id": 14,
+    "question": "What is the recommended approach for handling sensitive data transformations in dbt?",
+    "options": [
+      "Store sensitive logic in ephemeral models",
+      "Use separate profiles for sensitive data",
+      "Implement data masking in staging models and document data governance policies",
+      "Encrypt all model files"
+    ],
+    "correct": 2,
+    "explanation": "Best practice is to mask or anonymize sensitive data in staging models, apply appropriate access controls, and document data governance in dbt docs."
+  },
+  {
+    "id": 15,
+    "question": "What is the purpose of the 'pre-hook' and 'post-hook' configurations?",
+    "options": [
+      "To define dependencies between models",
+      "To execute SQL statements before or after a model runs",
+      "To trigger webhooks for notifications",
+      "To validate data before and after transformations"
+    ],
+    "correct": 1,
+    "explanation": "Pre-hooks and post-hooks run SQL statements before or after model execution, useful for tasks like granting permissions, creating indexes, or logging."
+  },
+  {
+    "id": 16,
+    "question": "What is the dbt project structure's recommended folder for staging models?",
+    "options": [
+      "models/staging/",
+      "models/raw/",
+      "models/base/",
+      "models/prep/"
+    ],
+    "correct": 0,
+    "explanation": "Staging models should be placed in models/staging/ and typically perform light transformations like renaming, type casting, and basic cleaning of source data."
+  },
+  {
+    "id": 17,
+    "question": "What does the --full-refresh flag do when running an incremental model?",
+    "options": [
+      "It refreshes only the metadata",
+      "It drops and recreates the entire table, ignoring incremental logic",
+      "It updates all rows in the table",
+      "It refreshes the database connection"
+    ],
+    "correct": 1,
+    "explanation": "The --full-refresh flag forces dbt to rebuild an incremental model from scratch, dropping the existing table and running the full query without incremental logic."
+  },
+  {
+    "id": 18,
+    "question": "Which dbt command compiles SQL without running it in the database?",
+    "options": [
+      "dbt build",
+      "dbt compile",
+      "dbt parse",
+      "dbt validate"
+    ],
+    "correct": 1,
+    "explanation": "dbt compile generates executable SQL in the target/ directory without executing it, useful for debugging and reviewing compiled queries."
+  },
+  {
+    "id": 19,
+    "question": "What is the purpose of the dbt_project.yml 'vars' section?",
+    "options": [
+      "To define environment variables",
+      "To declare project-wide variables accessible in models via {{ var() }}",
+      "To store database credentials",
+      "To configure variable data types"
+    ],
+    "correct": 1,
+    "explanation": "The vars section defines project-wide variables that can be referenced in models using {{ var('variable_name') }}, enabling parameterization and flexibility."
+  },
+  {
+    "id": 20,
+    "question": "In dbt, what does the 'enabled' configuration do?",
+    "options": [
+      "Enables database connections",
+      "Controls whether a model, test, or snapshot is executed during runs",
+      "Enables or disables specific dbt features",
+      "Controls user permissions"
+    ],
+    "correct": 1,
+    "explanation": "The enabled configuration (true/false) determines whether dbt will execute a particular model, test, or snapshot. Setting enabled: false skips that resource."
+  },
+  {
+    "id": 21,
+    "question": "What is the recommended strategy for naming staging models?",
+    "options": [
+      "stg_<source>_<table>",
+      "staging_<table>",
+      "<source>_stg_<table>",
+      "base_<table>"
+    ],
+    "correct": 0,
+    "explanation": "The convention stg_<source>_<table> clearly identifies staging models, their data source, and the raw table they're based on (e.g., stg_salesforce_accounts)."
+  },
+  {
+    "id": 22,
+    "question": "What does the 'dbt deps' command do?",
+    "options": [
+      "Checks for deprecated features",
+      "Downloads and installs packages listed in packages.yml",
+      "Deploys models to production",
+      "Analyzes model dependencies"
+    ],
+    "correct": 1,
+    "explanation": "dbt deps downloads and installs packages (like dbt_utils) specified in packages.yml into the dbt_packages/ directory."
+  },
+  {
+    "id": 23,
+    "question": "Which test type would you use to verify that a column's values exist in another table?",
+    "options": [
+      "unique",
+      "not_null",
+      "relationships",
+      "accepted_values"
+    ],
+    "correct": 2,
+    "explanation": "The relationships test verifies referential integrity by checking that all values in a column exist in a specified column of another table (foreign key validation)."
+  },
+  {
+    "id": 24,
+    "question": "What is the purpose of the target/ directory in a dbt project?",
+    "options": [
+      "It stores production-ready models",
+      "It contains compiled SQL and execution artifacts",
+      "It defines deployment targets",
+      "It stores target database configurations"
+    ],
+    "correct": 1,
+    "explanation": "The target/ directory contains compiled SQL, run results, and other artifacts generated during dbt execution. It's typically git-ignored."
+  },
+  {
+    "id": 25,
+    "question": "How do you reference a model in a different schema using ref()?",
+    "options": [
+      "{{ ref('schema.model_name') }}",
+      "{{ ref('model_name', 'schema') }}",
+      "{{ ref('model_name') }} - dbt handles schemas automatically",
+      "{{ ref_schema('schema', 'model_name') }}"
+    ],
+    "correct": 2,
+    "explanation": "ref() handles schema references automatically based on your configuration. You simply use {{ ref('model_name') }} and dbt resolves the correct schema."
+  },
+  {
+    "id": 26,
+    "question": "What is the purpose of the 'target' in profiles.yml?",
+    "options": [
+      "It specifies the target table for models",
+      "It defines which database connection configuration to use",
+      "It sets performance targets",
+      "It configures the target directory"
+    ],
+    "correct": 1,
+    "explanation": "The target in profiles.yml specifies which connection configuration (dev, prod, etc.) dbt should use when running commands."
+  },
+  {
+    "id": 27,
+    "question": "Which snapshot strategy tracks changes based on an updated_at timestamp column?",
+    "options": [
+      "timestamp",
+      "check",
+      "updated",
+      "incremental"
+    ],
+    "correct": 0,
+    "explanation": "The timestamp strategy monitors an updated_at column to detect changes in source records and create new snapshot rows accordingly."
+  },
+  {
+    "id": 28,
+    "question": "What does 'dbt run-operation' do?",
+    "options": [
+      "Runs models in operation mode",
+      "Executes a macro without building models",
+      "Runs operational tests",
+      "Executes models with operational flags"
+    ],
+    "correct": 1,
+    "explanation": "dbt run-operation executes a macro directly without running any models, useful for administrative tasks or custom operations."
+  },
+  {
+    "id": 29,
+    "question": "In dbt Cloud, what is the purpose of environments?",
+    "options": [
+      "To manage different cloud providers",
+      "To separate development, staging, and production configurations",
+      "To create isolated execution environments",
+      "To configure environment variables only"
+    ],
+    "correct": 1,
+    "explanation": "Environments in dbt Cloud define separate configurations for development, staging, and production, including different database connections and settings."
+  },
+  {
+    "id": 30,
+    "question": "What is a singular test in dbt?",
+    "options": [
+      "A test that runs only once",
+      "A custom SQL query stored in tests/ that returns failing rows",
+      "A test applied to a single column",
+      "A test for unique values"
+    ],
+    "correct": 1,
+    "explanation": "Singular tests are custom SQL queries in the tests/ directory that should return zero rows if passing. Any returned rows represent test failures."
+  },
+  {
+    "id": 31,
+    "question": "Which configuration controls the database schema where a model is built?",
+    "options": [
+      "database",
+      "schema",
+      "target_schema",
+      "location"
+    ],
+    "correct": 1,
+    "explanation": "The schema configuration determines which database schema the model will be built in, allowing organization of models across schemas."
+  },
+  {
+    "id": 32,
+    "question": "What is the purpose of the 'tags' configuration in dbt?",
+    "options": [
+      "To add metadata tags to database tables",
+      "To organize and selectively run groups of models",
+      "To version control models",
+      "To tag models for documentation"
+    ],
+    "correct": 1,
+    "explanation": "Tags allow grouping and selective execution of models using commands like 'dbt run --select tag:daily', enabling flexible model organization."
+  },
+  {
+    "id": 33,
+    "question": "What does the 'check' snapshot strategy do?",
+    "options": [
+      "Checks for data quality issues",
+      "Monitors specified columns for changes to detect record updates",
+      "Validates snapshot configuration",
+      "Checks referential integrity"
+    ],
+    "correct": 1,
+    "explanation": "The check strategy monitors specified columns (check_cols) and creates new snapshot records when any monitored column value changes."
+  },
+  {
+    "id": 34,
+    "question": "Which command is most useful to quickly validate your dbt profile connection and project configuration before running models?",
+    "options": [
+      "dbt docs generate",
+      "dbt debug",
+      "dbt compile",
+      "dbt validate"
+    ],
+    "correct": 1,
+    "explanation": "dbt debug checks connectivity to the data platform, verifies profile/project configuration, and confirms required dependencies are available."
+  },
+  {
+    "id": 35,
+    "question": "What is the recommended location for intermediate models?",
+    "options": [
+      "models/intermediate/",
+      "models/staging/",
+      "models/transform/",
+      "models/prep/"
+    ],
+    "correct": 0,
+    "explanation": "Intermediate models belong in models/intermediate/ and contain business logic transformations that sit between staging and final mart models."
+  },
+  {
+    "id": 36,
+    "question": "What does the 'persist_docs' configuration do?",
+    "options": [
+      "Saves documentation to files",
+      "Writes column descriptions as database comments",
+      "Keeps documentation in version control",
+      "Persists documentation across runs"
+    ],
+    "correct": 1,
+    "explanation": "persist_docs writes model and column descriptions as comments directly in the database, making documentation available to other database users."
+  },
+  {
+    "id": 37,
+    "question": "Which operator would you use to select a model and its upstream dependencies?",
+    "options": [
+      "model_name+",
+      "+model_name",
+      "*model_name",
+      "model_name*"
+    ],
+    "correct": 1,
+    "explanation": "The '+' prefix (+model_name) selects the specified model and all its upstream dependencies (parents), useful for rebuilding dependency chains."
+  },
+  {
+    "id": 38,
+    "question": "What is the purpose of the 'on_schema_change' configuration for incremental models?",
+    "options": [
+      "To trigger alerts on schema changes",
+      "To handle situations when source table schema changes",
+      "To automatically update schema documentation",
+      "To validate schema integrity"
+    ],
+    "correct": 1,
+    "explanation": "on_schema_change defines behavior when the source schema changes (fail, ignore, sync_all_columns, append_new_columns), managing schema evolution."
+  },
+  {
+    "id": 39,
+    "question": "What is a macro in dbt?",
+    "options": [
+      "A large model file",
+      "A reusable Jinja code block that can be called like a function",
+      "A batch execution command",
+      "A model configuration setting"
+    ],
+    "correct": 1,
+    "explanation": "Macros are reusable Jinja code blocks defined with {% macro %} that can be called throughout the project, promoting DRY principles and code reuse."
+  },
+  {
+    "id": 40,
+    "question": "Where should you define source freshness checks?",
+    "options": [
+      "In dbt_project.yml",
+      "In sources.yml files within model directories",
+      "In profiles.yml",
+      "In a separate freshness.yml file"
+    ],
+    "correct": 1,
+    "explanation": "Source freshness checks are defined in sources.yml files alongside source definitions, specifying warn_after and error_after thresholds."
+  },
+  {
+    "id": 41,
+    "question": "What does 'dbt source freshness' check?",
+    "options": [
+      "If source code is up to date",
+      "If source data has been updated recently based on a timestamp column",
+      "If sources.yml is properly formatted",
+      "If source tables exist"
+    ],
+    "correct": 1,
+    "explanation": "dbt source freshness checks if source tables have been updated recently by examining a specified timestamp column against defined freshness thresholds."
+  },
+  {
+    "id": 42,
+    "question": "What is the purpose of model versions in dbt?",
+    "options": [
+      "To track git versions",
+      "To maintain multiple concurrent versions of the same model with different logic",
+      "To version the dbt software",
+      "To create model backups"
+    ],
+    "correct": 1,
+    "explanation": "Model versions allow maintaining multiple versions of a model simultaneously, enabling gradual migration and testing of model changes in production."
+  },
+  {
+    "id": 43,
+    "question": "Which materialization is most appropriate for very large fact tables that grow daily?",
+    "options": [
+      "Table",
+      "View",
+      "Incremental",
+      "Ephemeral"
+    ],
+    "correct": 2,
+    "explanation": "Incremental materialization is ideal for large, growing fact tables as it only processes new records, significantly reducing compute time and cost."
+  },
+  {
+    "id": 44,
+    "question": "What does the 'unique_key' configuration specify in an incremental model?",
+    "options": [
+      "The primary key for the table",
+      "The column(s) used to determine if a row already exists and should be updated",
+      "A unique identifier for the model",
+      "The key for joining tables"
+    ],
+    "correct": 1,
+    "explanation": "unique_key identifies which column(s) dbt should use to match existing rows with new rows, determining update vs insert behavior in incremental models."
+  },
+  {
+    "id": 45,
+    "question": "What is the purpose of the 'generate_alias_name' macro?",
+    "options": [
+      "To create aliases for SQL queries",
+      "To customize how model names are aliased in the database",
+      "To generate user aliases",
+      "To create column aliases"
+    ],
+    "correct": 1,
+    "explanation": "The generate_alias_name macro allows customization of how model file names are translated to actual table/view names in the database."
+  },
+  {
+    "id": 46,
+    "question": "Which test ensures that only specified values appear in a column?",
+    "options": [
+      "allowed_values",
+      "accepted_values",
+      "valid_values",
+      "enum_values"
+    ],
+    "correct": 1,
+    "explanation": "The accepted_values test verifies that a column contains only values from a specified list, useful for validating categorical or enum-like columns."
+  },
+  {
+    "id": 47,
+    "question": "What is the recommended approach for handling historical data in staging models?",
+    "options": [
+      "Filter out historical data",
+      "Keep all data and let downstream models decide",
+      "Archive to separate tables",
+      "Use snapshots for historical tracking"
+    ],
+    "correct": 1,
+    "explanation": "Staging models should be light and pass through all data, allowing downstream models to apply business logic and decide what timeframes to include."
+  },
+  {
+    "id": 48,
+    "question": "What does the 'grant' configuration allow you to do?",
+    "options": [
+      "Grant database permissions to users or roles",
+      "Grant access to dbt Cloud",
+      "Grant priority to model execution",
+      "Grant configuration inheritance"
+    ],
+    "correct": 0,
+    "explanation": "The grant configuration automatically applies database permissions to models after they're built, ensuring proper access control in the data warehouse."
+  },
+  {
+    "id": 49,
+    "question": "When you run `dbt build`, which resources can be executed as part of the build?",
+    "options": [
+      "Models only",
+      "Models + tests only",
+      "Models + tests + snapshots + seeds (in DAG order)",
+      "Snapshots only"
+    ],
+    "correct": 2,
+    "explanation": "`dbt build` executes models, tests, snapshots, and seeds in DAG order, providing an end-to-end build workflow."
+  },
+  {
+    "id": 50,
+    "question": "What is a mart model in dbt?",
+    "options": [
+      "A model that connects to marketplace APIs",
+      "A business-defined entity ready for analytics and reporting",
+      "A model in the marketing schema",
+      "A temporary model for data marts"
+    ],
+    "correct": 1,
+    "explanation": "Mart models are final, business-defined entities (like dim_customers, fct_orders) optimized for analytics, reporting, and consumption by end users."
+  },
+  {
+    "id": 51,
+    "question": "What is the purpose of exposures in dbt?",
+    "options": [
+      "To expose models to external systems",
+      "To document downstream use cases of dbt models like dashboards and reports",
+      "To expose database credentials",
+      "To make models public"
+    ],
+    "correct": 1,
+    "explanation": "Exposures document how dbt models are used downstream (dashboards, reports, apps), creating visibility into data product usage and dependencies."
+  },
+  {
+    "id": 52,
+    "question": "What does the 'alias' configuration do in dbt?",
+    "options": [
+      "Creates aliases for SQL columns",
+      "Changes the name of the table or view created in the database",
+      "Creates shortcuts for model references",
+      "Sets up database user aliases"
+    ],
+    "correct": 1,
+    "explanation": "The alias configuration changes the actual table/view name in the database while keeping the model filename unchanged in your project."
+  },
+  {
+    "id": 53,
+    "question": "Which strategy should you use for snapshot when you don't have an updated_at column?",
+    "options": [
+      "timestamp",
+      "check",
+      "manual",
+      "full"
+    ],
+    "correct": 1,
+    "explanation": "The check strategy is used when there's no updated_at column; it monitors specified columns for changes to detect when records have been modified."
+  },
+  {
+    "id": 54,
+    "question": "What is the purpose of the selectors.yml file?",
+    "options": [
+      "To select database connections",
+      "To define reusable selection logic for models",
+      "To select users for permissions",
+      "To configure model selection in production"
+    ],
+    "correct": 1,
+    "explanation": "selectors.yml allows defining named selection criteria that can be reused across different dbt commands, simplifying complex model selection patterns."
+  },
+  {
+    "id": 55,
+    "question": "What does 'dbt build' do compared to 'dbt run'?",
+    "options": [
+      "It compiles models without running them",
+      "It runs models, tests, snapshots, and seeds in DAG order",
+      "It builds the project documentation",
+      "It creates the database structure"
+    ],
+    "correct": 1,
+    "explanation": "dbt build executes models, tests, snapshots, and seeds in the correct DAG order, providing a comprehensive build command."
+  },
+  {
+    "id": 56,
+    "question": "What is the purpose of seeds in dbt?",
+    "options": [
+      "To initialize database connections",
+      "To load static CSV files into the database as tables",
+      "To generate sample data for testing",
+      "To plant initial configuration values"
+    ],
+    "correct": 1,
+    "explanation": "Seeds load CSV files from the seeds/ directory into database tables, useful for small reference data like country codes or status mappings."
+  },
+  {
+    "id": 57,
+    "question": "Which incremental strategy is best for when you need to update existing rows?",
+    "options": [
+      "append",
+      "merge",
+      "delete+insert",
+      "insert_overwrite"
+    ],
+    "correct": 1,
+    "explanation": "The merge strategy updates existing rows and inserts new ones based on the unique_key, ideal for CDC patterns and updating records."
+  },
+  {
+    "id": 58,
+    "question": "What is the purpose of the 'meta' configuration?",
+    "options": [
+      "To store metadata about the database",
+      "To add custom key-value pairs for documentation or external tools",
+      "To configure meta-models",
+      "To set up metadata tables"
+    ],
+    "correct": 1,
+    "explanation": "The meta configuration allows adding arbitrary key-value metadata to models, useful for documentation, categorization, or integration with external tools."
+  },
+  {
+    "id": 59,
+    "question": "What does the 'store_failures' configuration do?",
+    "options": [
+      "Stores failed model runs in logs",
+      "Creates tables containing rows that failed tests",
+      "Stores backup copies of failed builds",
+      "Archives failed test results"
+    ],
+    "correct": 1,
+    "explanation": "store_failures creates database tables containing the actual rows that failed tests, enabling deeper investigation of data quality issues."
+  },
+  {
+    "id": 60,
+    "question": "Which file contains database connection credentials?",
+    "options": [
+      "dbt_project.yml",
+      "profiles.yml",
+      "credentials.yml",
+      "connection.yml"
+    ],
+    "correct": 1,
+    "explanation": "profiles.yml (typically in ~/.dbt/) stores database connection credentials separately from project files for security."
+  },
+  {
+    "id": 61,
+    "question": "What is the recommended pattern for surrogate key generation in dbt?",
+    "options": [
+      "Use database auto-increment",
+      "Use dbt_utils.generate_surrogate_key() macro",
+      "Manually assign sequential numbers",
+      "Use random UUIDs"
+    ],
+    "correct": 1,
+    "explanation": "The dbt_utils.generate_surrogate_key() macro creates consistent, deterministic hash-based keys from specified columns, ideal for dimensional modeling."
+  },
+  {
+    "id": 62,
+    "question": "What does the 'packages.yml' file define?",
+    "options": [
+      "Python packages for dbt",
+      "External dbt packages to install",
+      "Model packaging configurations",
+      "Deployment packages"
+    ],
+    "correct": 1,
+    "explanation": "packages.yml lists external dbt packages (like dbt_utils, dbt_expectations) to be installed via dbt deps."
+  },
+  {
+    "id": 63,
+    "question": "Which command would you use to run a specific model and all its dependencies?",
+    "options": [
+      "dbt run --models +model_name",
+      "dbt run --models model_name+",
+      "dbt run --models model_name",
+      "dbt run --models +model_name+"
+    ],
+    "correct": 3,
+    "explanation": "The +model_name+ selector runs the model along with all its upstream dependencies (before the +) and downstream dependencies (after the +), ensuring the complete dependency chain is executed."
+  },
+  {
+    "id": 64,
+    "question": "What is the purpose of the 'contract' configuration?",
+    "options": [
+      "To create contracts with database vendors",
+      "To enforce data contracts defining expected column names and types",
+      "To manage user contracts and permissions",
+      "To define service level agreements"
+    ],
+    "correct": 1,
+    "explanation": "Contracts enforce data type definitions, causing builds to fail if the actual data doesn't match the expected schema, ensuring data quality."
+  },
+  {
+    "id": 65,
+    "question": "What is the recommended approach for modeling dates in dbt?",
+    "options": [
+      "Create date tables manually",
+      "Use dbt_utils.date_spine() to generate date dimensions",
+      "Import dates from external sources",
+      "Use database date functions"
+    ],
+    "correct": 1,
+    "explanation": "dbt_utils.date_spine() generates a complete date dimension table with all dates in a range, which can then be enriched with business calendar logic."
+  },
+  {
+    "id": 66,
+    "question": "What does the 'dbt clean' command do?",
+    "options": [
+      "Cleans up database tables",
+      "Removes the target/ and dbt_packages/ directories",
+      "Cleans orphaned models",
+      "Validates and cleans YAML files"
+    ],
+    "correct": 1,
+    "explanation": "dbt clean deletes the target/ and dbt_packages/ directories, useful for starting fresh or before reinstalling packages."
+  },
+  {
+    "id": 67,
+    "question": "What is the purpose of the 'required_tests' configuration?",
+    "options": [
+      "To make all tests mandatory",
+      "To specify the minimum number of tests required on a model or column",
+      "To define required test parameters",
+      "To enforce test execution order"
+    ],
+    "correct": 1,
+    "explanation": "required_tests enforces testing standards by specifying minimum numbers of tests required on models or columns, promoting data quality discipline."
+  },
+  {
+    "id": 68,
+    "question": "Which materialization strategy has the smallest database footprint?",
+    "options": [
+      "Table",
+      "View",
+      "Incremental",
+      "Ephemeral"
+    ],
+    "correct": 3,
+    "explanation": "Ephemeral models create no database objects; they're compiled as CTEs in consuming models, resulting in zero database footprint."
+  },
+  {
+    "id": 69,
+    "question": "What is the purpose of the dbt manifest.json file?",
+    "options": [
+      "To manifest database connections",
+      "A comprehensive representation of your dbt project including models, tests, and dependencies",
+      "To store manifest shipping information",
+      "To document manual interventions"
+    ],
+    "correct": 1,
+    "explanation": "manifest.json in target/ contains a complete representation of your project's resources, metadata, and lineage, used by dbt docs and other tools."
+  },
+  {
+    "id": 70,
+    "question": "What does the --full-refresh flag do when running dbt?",
+    "options": [
+      "It forces incremental models to rebuild completely from scratch",
+      "It refreshes all database connections",
+      "It updates all rows in every table",
+      "It refreshes the documentation site"
+    ],
+    "correct": 0,
+    "explanation": "The --full-refresh flag is a runtime flag that forces incremental models to drop and recreate tables entirely, ignoring incremental logic and processing all data."
+  },
+  {
+    "id": 71,
+    "question": "Which dbt Cloud feature enables automated model building on a schedule?",
+    "options": [
+      "Schedulers",
+      "Jobs",
+      "Cron",
+      "Triggers"
+    ],
+    "correct": 1,
+    "explanation": "Jobs in dbt Cloud define scheduled execution of dbt commands, enabling automated builds, tests, and documentation generation."
+  },
+  {
+    "id": 72,
+    "question": "What is the purpose of the 'where' configuration in tests?",
+    "options": [
+      "To specify test location",
+      "To filter which rows are tested using a WHERE clause",
+      "To define where results are stored",
+      "To specify database location"
+    ],
+    "correct": 1,
+    "explanation": "The where configuration adds a WHERE clause to test queries, allowing tests to focus on specific subsets of data."
+  },
+  {
+    "id": 73,
+    "question": "What does the dbt state: comparison feature enable?",
+    "options": [
+      "Comparing production and development states",
+      "Running only modified models and their descendants using dbt run --select state:modified+",
+      "Comparing database states",
+      "State management for stateful models"
+    ],
+    "correct": 1,
+    "explanation": "State comparison allows running only changed models and their dependencies by comparing current code to a previous manifest, enabling CI/CD optimization."
+  },
+  {
+    "id": 74,
+    "question": "What is the recommended naming convention for fact tables?",
+    "options": [
+      "fact_<entity>",
+      "fct_<entity>",
+      "f_<entity>",
+      "facts_<entity>"
+    ],
+    "correct": 1,
+    "explanation": "The convention fct_<entity> (e.g., fct_orders, fct_revenue) clearly identifies fact tables in dimensional models."
+  },
+  {
+    "id": 75,
+    "question": "What is the purpose of the 'severity' configuration in tests?",
+    "options": [
+      "To set database severity levels",
+      "To determine whether a test failure causes a warning or error",
+      "To configure error logging severity",
+      "To set alert severity"
+    ],
+    "correct": 1,
+    "explanation": "severity: warn makes test failures non-blocking (warnings), while severity: error (default) causes command failures, allowing flexible test enforcement."
+  },
+  {
+    "id": 76,
+    "question": "Which configuration would you use to partition a BigQuery table?",
+    "options": [
+      "partition",
+      "partition_by",
+      "partitioning",
+      "partition_key"
+    ],
+    "correct": 1,
+    "explanation": "In BigQuery, partition_by configuration defines how tables are partitioned, typically by date columns for improved query performance and cost management."
+  },
+  {
+    "id": 77,
+    "question": "What is the purpose of the 'limit' configuration in development?",
+    "options": [
+      "To limit database connections",
+      "To limit the number of rows processed during development runs",
+      "To set execution time limits",
+      "To limit user access"
+    ],
+    "correct": 1,
+    "explanation": "The limit configuration (often set in dbt_project.yml for dev profiles) restricts row counts during development, speeding up iteration cycles."
+  },
+  {
+    "id": 78,
+    "question": "What does the 'adapter' Jinja variable provide access to?",
+    "options": [
+      "Adapter configuration settings",
+      "Database-specific functions and metadata",
+      "Power adapters for connections",
+      "Model adapters for conversions"
+    ],
+    "correct": 1,
+    "explanation": "The adapter variable provides access to database-specific functions and metadata (like adapter.get_columns_in_relation), enabling cross-platform compatibility."
+  },
+  {
+    "id": 79,
+    "question": "Where does dbt store the compiled SQL for models after running `dbt compile` or `dbt run`?",
+    "options": [
+      "models/compiled/",
+      "target/compiled/",
+      "logs/compiled_sql/",
+      "dbt_packages/compiled/"
+    ],
+    "correct": 1,
+    "explanation": "dbt writes compiled SQL artifacts into the `target/compiled/` directory. This is commonly used for debugging SQL compilation and runtime issues."
+  },
+  {
+    "id": 80,
+    "question": "What is the purpose of the 'database' configuration?",
+    "options": [
+      "To select database type",
+      "To specify which database a model should be built in",
+      "To configure database settings",
+      "To create new databases"
+    ],
+    "correct": 1,
+    "explanation": "The database configuration overrides the default database, allowing models to be built in different databases within your data warehouse."
+  },
+  {
+    "id": 81,
+    "question": "What is the recommended pattern for intermediate models?",
+    "options": [
+      "int_<entity>",
+      "intermediate_<entity>",
+      "int_<entity>__<verb>",
+      "i_<entity>"
+    ],
+    "correct": 2,
+    "explanation": "The pattern int_<entity>__<verb> (e.g., int_orders__pivoted) clearly shows intermediate models with their transformation purpose using double underscore."
+  },
+  {
+    "id": 82,
+    "question": "What does the 'transient' configuration do in Snowflake?",
+    "options": [
+      "Makes models temporary",
+      "Creates transient tables with no fail-safe period",
+      "Enables transient connections",
+      "Configures transient databases"
+    ],
+    "correct": 1,
+    "explanation": "In Snowflake, transient: true creates transient tables without fail-safe periods, reducing storage costs for non-critical data."
+  },
+  {
+    "id": 83,
+    "question": "Which dbt feature allows defining custom test logic that can be reused?",
+    "options": [
+      "Generic tests (via macros)",
+      "Test templates",
+      "Test functions",
+      "Test classes"
+    ],
+    "correct": 0,
+    "explanation": "Generic tests are created as macros in tests/generic/ and can be configured in YAML files, enabling reusable custom test logic across models."
+  },
+  {
+    "id": 84,
+    "question": "What is the purpose of the run_results.json file?",
+    "options": [
+      "To store runtime configurations",
+      "To log results of the most recent dbt invocation including timing and status",
+      "To run results analysis",
+      "To store SQL execution results"
+    ],
+    "correct": 1,
+    "explanation": "run_results.json in target/ contains detailed results of the last dbt run including timing, status, and errors for each resource executed."
+  },
+  {
+    "id": 85,
+    "question": "What does 'dbt retry' do?",
+    "options": [
+      "Retries failed database connections",
+      "Re-runs only the models that failed in the previous run",
+      "Retries all models",
+      "Configures retry logic"
+    ],
+    "correct": 1,
+    "explanation": "dbt retry re-executes only the resources that failed in the previous run, avoiding re-running successful models."
+  },
+  {
+    "id": 86,
+    "question": "Which configuration controls whether column descriptions are included in database comments?",
+    "options": [
+      "persist_docs",
+      "document_columns",
+      "column_docs",
+      "comments"
+    ],
+    "correct": 0,
+    "explanation": "persist_docs: {relation: true, columns: true} writes model and column descriptions as database comments, making documentation accessible to all users."
+  },
+  {
+    "id": 87,
+    "question": "What is the purpose of the 'hours_to_check' in source freshness?",
+    "options": [
+      "Hours until freshness check expires",
+      "Number of hours to look back when checking if data is fresh",
+      "Hours between freshness checks",
+      "Hours to cache check results"
+    ],
+    "correct": 1,
+    "explanation": "hours_to_check defines how far back (in hours) to look for the most recent data when checking source freshness against loaded_at_field."
+  },
+  {
+    "id": 88,
+    "question": "What is a dimension table in dbt modeling?",
+    "options": [
+      "A table with measurements",
+      "A table containing descriptive attributes about business entities",
+      "A table with multiple dimensions",
+      "A configuration table"
+    ],
+    "correct": 1,
+    "explanation": "Dimension tables (like dim_customers, dim_products) contain descriptive, relatively static attributes about business entities used for analysis."
+  },
+  {
+    "id": 89,
+    "question": "Which command validates your project configuration without running models?",
+    "options": [
+      "dbt validate",
+      "dbt parse",
+      "dbt check",
+      "dbt verify"
+    ],
+    "correct": 1,
+    "explanation": "dbt parse validates project configuration, YAML files, and SQL syntax without executing any models, useful for quick validation."
+  },
+  {
+    "id": 90,
+    "question": "What does the 'exclude' parameter do in model selection?",
+    "options": [
+      "Excludes models from documentation",
+      "Removes specified models from the selection",
+      "Excludes columns from models",
+      "Excludes tests"
+    ],
+    "correct": 1,
+    "explanation": "The --exclude flag removes specific models from a selection (e.g., dbt run --select tag:daily --exclude model_name)."
+  },
+  {
+    "id": 91,
+    "question": "Which Jinja function is the recommended way to access project variables defined in dbt_project.yml?",
+    "options": [
+      "project()",
+      "vars()",
+      "var()",
+      "config()"
+    ],
+    "correct": 2,
+    "explanation": "The recommended approach is using `var('name')` to access variables defined in the `vars:` section of dbt_project.yml."
+  },
+  {
+    "id": 92,
+    "question": "Which materialization is best for models that are rarely queried but need to exist?",
+    "options": [
+      "View",
+      "Table",
+      "Incremental",
+      "Ephemeral"
+    ],
+    "correct": 0,
+    "explanation": "Views are ideal for rarely-queried models as they have minimal storage footprint and are computed on-demand when accessed."
+  },
+  {
+    "id": 93,
+    "question": "What is the purpose of dbt's 'this' variable in incremental models?",
+    "options": [
+      "References the current database",
+      "References the target table being built",
+      "References the current row",
+      "References the current session"
+    ],
+    "correct": 1,
+    "explanation": "The 'this' variable references the target table/view, useful in incremental models to query existing data (e.g., select from {{ this }})."
+  },
+  {
+    "id": 94,
+    "question": "What does the 'materialized' configuration do?",
+    "options": [
+      "Makes models physical",
+      "Specifies how a model should be materialized in the database (table, view, incremental, ephemeral)",
+      "Enables materialized views",
+      "Materializes test results"
+    ],
+    "correct": 1,
+    "explanation": "The materialized config determines how dbt creates the model in the database: as a table, view, incremental table, or ephemeral CTE."
+  },
+  {
+    "id": 95,
+    "question": "Which dbt best practice recommends the '1 model = 1 file' principle?",
+    "options": [
+      "Code organization",
+      "Model modularity and maintainability",
+      "Performance optimization",
+      "Testing strategy"
+    ],
+    "correct": 1,
+    "explanation": "One model per file promotes modularity, clear dependencies, version control clarity, and makes models easier to understand and maintain."
+  },
+  {
+    "id": 96,
+    "question": "What is the purpose of the 'sql_header' configuration?",
+    "options": [
+      "To add headers to documentation",
+      "To inject SQL at the beginning of model files",
+      "To configure SQL formatting",
+      "To add table headers"
+    ],
+    "correct": 1,
+    "explanation": "sql_header injects SQL statements (like SET commands) at the beginning of compiled SQL, useful for session-level configurations."
+  },
+  {
+    "id": 97,
+    "question": "What does the relation object represent in dbt macros?",
+    "options": [
+      "Relationships between tables",
+      "A database object (table/view) with database, schema, and identifier",
+      "Foreign key relations",
+      "Model relations"
+    ],
+    "correct": 1,
+    "explanation": "A relation object represents a database object with properties like database, schema, and identifier (name), used extensively in adapter macros."
+  },
+  {
+    "id": 98,
+    "question": "Which configuration makes a model always run even with --select flags?",
+    "options": [
+      "always_run",
+      "priority",
+      "required",
+      "There is no such configuration"
+    ],
+    "correct": 3,
+    "explanation": "There's no configuration to force a model to always run. Selection is controlled through --select/--exclude flags and dependency relationships."
+  },
+  {
+    "id": 99,
+    "question": "What is the purpose of the 'target_database' and 'target_schema' macros?",
+    "options": [
+      "To target specific databases",
+      "To dynamically determine where models should be built",
+      "To configure deployment targets",
+      "To set testing targets"
+    ],
+    "correct": 1,
+    "explanation": "These macros (generate_database_name, generate_schema_name) can be overridden to customize where models are built based on environment or other logic."
+  },
+  {
+    "id": 100,
+    "question": "What is the recommended approach for handling deleted records in incremental models?",
+    "options": [
+      "Ignore deletions",
+      "Use full-refresh regularly",
+      "Implement soft deletes with is_deleted flags",
+      "Use snapshots instead"
+    ],
+    "correct": 2,
+    "explanation": "Soft deletes (is_deleted flag) are recommended for incremental models to track deletions, as standard incremental strategies don't detect deleted source records."
+  },
+  {
+    "id": 101,
+    "question": "In dbt, what does a model's 'access' configuration control?",
+    "options": [
+      "Whether the model is materialized as a table or view",
+      "Which users can query the model directly based on access modifiers",
+      "Whether the model is included in documentation",
+      "Whether the model runs incrementally"
+    ],
+    "correct": 1,
+    "explanation": "The 'access' configuration defines an access modifier (public/protected/private) that governs how models can be referenced, supporting governance patterns (especially in dbt Mesh)."
+  },
+  {
+    "id": 102,
+    "question": "Which dbt resources can be included in a dbt project besides models, tests, and snapshots?",
+    "options": [
+      "Only macros",
+      "Exposures and sources only",
+      "Metrics, groups, semantic models, and saved queries",
+      "Dashboards and API endpoints"
+    ],
+    "correct": 2,
+    "explanation": "dbt projects can include several resource types such as metrics, groups, semantic models, saved queries, exposures, sources, macros, tests, seeds, and more."
+  },
+  {
+    "id": 103,
+    "question": "What is a 'semantic model' in dbt used for?",
+    "options": [
+      "Defining Python models executed in dbt",
+      "Defining foundational relationships for metrics in MetricFlow / the Semantic Layer",
+      "Defining lineage graphs for dbt docs",
+      "Defining database constraints for contracts"
+    ],
+    "correct": 1,
+    "explanation": "Semantic models define foundational data relationships used by MetricFlow and the dbt Semantic Layer to query metrics through a semantic graph."
+  },
+  {
+    "id": 104,
+    "question": "What is the primary purpose of a 'saved query' in dbt?",
+    "options": [
+      "To store compiled SQL in the target/ directory",
+      "To define a reusable query composed of metrics, dimensions, and filters in the DAG",
+      "To define warehouse-native stored procedures",
+      "To store queries for dbt test execution"
+    ],
+    "correct": 1,
+    "explanation": "Saved queries organize reusable queries by grouping metrics, dimensions, and filters into DAG-visible nodes."
+  },
+  {
+    "id": 105,
+    "question": "What is a dbt 'group' used for?",
+    "options": [
+      "To group columns into semantic categories",
+      "To group nodes and enable collaboration/governance in restricted collections",
+      "To group SQL statements into macros",
+      "To group test severities"
+    ],
+    "correct": 1,
+    "explanation": "Groups enable collaborative node organization in restricted collections and support governance patterns."
+  },
+  {
+    "id": 106,
+    "question": "Which selection expression runs models tagged 'daily' but excludes anything tagged 'experimental'?",
+    "options": [
+      "dbt run --select tag:daily -tag:experimental",
+      "dbt run --select tag:daily --exclude tag:experimental",
+      "dbt run --models tag:daily !tag:experimental",
+      "dbt run --select tag:daily AND NOT tag:experimental"
+    ],
+    "correct": 1,
+    "explanation": "dbt supports selection with --select and excluding with --exclude, e.g., --select tag:daily --exclude tag:experimental."
+  },
+  {
+    "id": 107,
+    "question": "Which dbt artifact contains the complete graph of resources (models/tests/snapshots) and their dependencies?",
+    "options": [
+      "run_results.json",
+      "manifest.json",
+      "catalog.json",
+      "sources.json"
+    ],
+    "correct": 1,
+    "explanation": "manifest.json contains a comprehensive representation of project resources, metadata, and lineage (used by dbt docs and state comparison)."
+  },
+  {
+    "id": 108,
+    "question": "Which artifact is most useful to identify which models failed and their runtime timing information in the last invocation?",
+    "options": [
+      "manifest.json",
+      "catalog.json",
+      "run_results.json",
+      "packages.yml"
+    ],
+    "correct": 2,
+    "explanation": "run_results.json logs the results of the most recent dbt invocation including timings and statuses."
+  },
+  {
+    "id": 109,
+    "question": "What does the selector 'state:modified+' typically do in CI/CD workflows?",
+    "options": [
+      "Runs all models modified in the warehouse",
+      "Runs modified models and their downstream dependencies compared to a previous manifest",
+      "Runs only tests on modified models",
+      "Runs modified macros only"
+    ],
+    "correct": 1,
+    "explanation": "State comparison enables selecting modified nodes by comparing code against a previous manifest and running modified models plus descendants."
+  },
+  {
+    "id": 110,
+    "question": "When should you prefer an 'ephemeral' model?",
+    "options": [
+      "When you need the fastest possible query performance",
+      "When you want no database objects created and are okay with logic inlined as CTEs",
+      "When you need persistence for BI access",
+      "When you need to support incremental updates"
+    ],
+    "correct": 1,
+    "explanation": "Ephemeral models are compiled as CTEs into dependent models, creating no objects in the warehouse."
+  },
+  {
+    "id": 111,
+    "question": "Which configuration determines directories where models and sources are located in a dbt project?",
+    "options": [
+      "profile",
+      "model-paths",
+      "target-paths",
+      "macro-paths"
+    ],
+    "correct": 1,
+    "explanation": "dbt_project.yml defines directories such as model-paths, seed-paths, test-paths, snapshot-paths, etc."
+  },
+  {
+    "id": 112,
+    "question": "What is the purpose of 'exposures' in dbt?",
+    "options": [
+      "To expose warehouse credentials",
+      "To define downstream uses like dashboards/reports/apps to improve lineage visibility",
+      "To expose macros to other packages",
+      "To expose test failures to alerts"
+    ],
+    "correct": 1,
+    "explanation": "Exposures document downstream uses of dbt models (dashboards, reports, applications), improving data product lineage and observability."
+  },
+  {
+    "id": 113,
+    "question": "Which dbt project file is required at minimum for a dbt project to exist?",
+    "options": [
+      "profiles.yml",
+      "packages.yml",
+      "dbt_project.yml",
+      "schema.yml"
+    ],
+    "correct": 2,
+    "explanation": "At a minimum, a dbt project requires the dbt_project.yml project configuration file."
+  },
+  {
+    "id": 114,
+    "question": "What is the dbt 'analysis/' directory intended for?",
+    "options": [
+      "Compiled SQL outputs",
+      "Ad-hoc analytical queries that are not models",
+      "Tests and assertions",
+      "Snapshots"
+    ],
+    "correct": 1,
+    "explanation": "The analysis directory is for analytical SQL queries that are not materialized as models."
+  },
+  {
+    "id": 115,
+    "question": "Which command is best described as 'runs models, tests, snapshots, and seeds in DAG order'?",
+    "options": [
+      "dbt run",
+      "dbt test",
+      "dbt build",
+      "dbt compile"
+    ],
+    "correct": 2,
+    "explanation": "dbt build executes models, tests, snapshots, and seeds in the correct DAG order."
+  },
+  {
+    "id": 116,
+    "question": "What is one correct use case for dbt 'run-operation'?",
+    "options": [
+      "Running all models in parallel",
+      "Executing a macro directly for administrative or custom operations",
+      "Deploying dbt Cloud jobs",
+      "Serving dbt docs"
+    ],
+    "correct": 1,
+    "explanation": "dbt run-operation executes a macro without running any models, useful for admin tasks."
+  },
+  {
+    "id": 117,
+    "question": "In dbt, where do you define a source's freshness thresholds (warn_after / error_after)?",
+    "options": [
+      "dbt_project.yml",
+      "profiles.yml",
+      "sources.yml alongside source definitions",
+      "packages.yml"
+    ],
+    "correct": 2,
+    "explanation": "Source freshness checks are defined in sources.yml files alongside source definitions."
+  },
+  {
+    "id": 118,
+    "question": "Which resource best represents a static dataset loaded from CSV into your warehouse?",
+    "options": [
+      "Snapshot",
+      "Seed",
+      "Exposure",
+      "Semantic model"
+    ],
+    "correct": 1,
+    "explanation": "Seeds load static CSV files from seeds/ into database tables."
+  },
+  {
+    "id": 119,
+    "question": "What is the primary value of dbt contracts (contract.enforced: true)?",
+    "options": [
+      "They improve query performance",
+      "They enforce expected schemas/types and fail builds if data types don't match",
+      "They encrypt model outputs",
+      "They automatically generate dashboards"
+    ],
+    "correct": 1,
+    "explanation": "Contracts enforce schema expectations, causing builds to fail when actual columns/types diverge from declared contract."
+  },
+  {
+    "id": 120,
+    "question": "What does selecting a model with '+model_name+' do?",
+    "options": [
+      "Selects only the model",
+      "Selects upstream dependencies only",
+      "Selects downstream dependencies only",
+      "Selects upstream dependencies, the model, and downstream dependencies"
+    ],
+    "correct": 3,
+    "explanation": "The + selector on both sides selects the model plus all upstream and downstream dependencies."
+  },
+  {
+    "id": 121,
+    "question": "In dbt Cloud CI, what is the primary purpose of using state-based selection like `state:modified+`?",
+    "options": [
+      "To rebuild the entire project faster",
+      "To run only models changed since the last saved state and their downstream dependencies",
+      "To run only upstream staging models",
+      "To skip tests in CI"
+    ],
+    "correct": 1,
+    "explanation": "State-based selection compares the current project manifest to a prior manifest and selects only modified nodes (and optionally their dependencies using `+`), enabling Slim CI patterns."
+  },
+  {
+    "id": 122,
+    "question": "What does the `--defer` flag do in dbt when running in a dev/CI environment?",
+    "options": [
+      "Defers job execution to a later time",
+      "Uses production relations for models that are not built in the current run",
+      "Disables compilation for faster execution",
+      "Defers tests until after the run completes"
+    ],
+    "correct": 1,
+    "explanation": "`--defer` tells dbt to resolve references to existing relations from a provided state (often production) when those models are not built in the current environment."
+  },
+  {
+    "id": 123,
+    "question": "In dbt Cloud, what artifact is commonly used to enable state comparison for CI selection?",
+    "options": [
+      "run_results.json",
+      "catalog.json",
+      "manifest.json",
+      "profiles.yml"
+    ],
+    "correct": 2,
+    "explanation": "State comparison relies on `manifest.json`, which contains a full graph representation of nodes, configs, and dependencies."
+  },
+  {
+    "id": 124,
+    "question": "In Jinja/dbt, what does the `execute` flag represent?",
+    "options": [
+      "Whether dbt is running in production",
+      "Whether dbt is executing (run/compile) vs parsing",
+      "Whether dbt is allowed to create tables",
+      "Whether the adapter supports SQL execution"
+    ],
+    "correct": 1,
+    "explanation": "`execute` is false during parsing and true during execution. This is critical for macros using `run_query()` or logic that must only run during execution."
+  },
+  {
+    "id": 125,
+    "question": "If a model fails with a warehouse SQL syntax error, what is the most direct dbt artifact to inspect to debug the exact query sent to the warehouse?",
+    "options": [
+      "The model .sql file in models/",
+      "The compiled SQL in target/compiled/",
+      "The schema.yml file",
+      "packages.yml"
+    ],
+    "correct": 1,
+    "explanation": "The compiled SQL in `target/compiled/` shows the fully-rendered query after Jinja + ref/source resolution, matching what the warehouse actually executed."
+  },
+  {
+    "id": 126,
+    "question": "What does the 'access' configuration control for a dbt model?",
+    "options": [
+      "Whether users can query the model",
+      "Whether the model is included in lineage graphs",
+      "The access level (public/protected/private) that governs model referencing",
+      "Database user permissions for the table"
+    ],
+    "correct": 2,
+    "explanation": "The 'access' configuration defines an access modifier (public/protected/private) that controls how models can be referenced, especially important in dbt Mesh for governance."
+  },
+  {
+    "id": 127,
+    "question": "Which dbt resource type is used to define foundational relationships for metrics in MetricFlow?",
+    "options": [
+      "Metrics",
+      "Semantic models",
+      "Saved queries",
+      "Exposures"
+    ],
+    "correct": 1,
+    "explanation": "Semantic models define foundational data relationships used by MetricFlow and the dbt Semantic Layer to query metrics through a semantic graph."
+  },
+  {
+    "id": 128,
+    "question": "What is the purpose of 'saved queries' in dbt?",
+    "options": [
+      "To store compiled SQL for debugging",
+      "To define reusable queries composed of metrics, dimensions, and filters in the DAG",
+      "To save frequently used SQL queries for manual execution",
+      "To cache query results for performance"
+    ],
+    "correct": 1,
+    "explanation": "Saved queries organize reusable queries by grouping metrics, dimensions, and filters into DAG-visible nodes for the Semantic Layer."
+  },
+  {
+    "id": 129,
+    "question": "What is a dbt 'group' primarily used for?",
+    "options": [
+      "Grouping columns into categories",
+      "Organizing nodes into restricted collections for collaboration and governance",
+      "Grouping SQL statements into transaction blocks",
+      "Creating user permission groups"
+    ],
+    "correct": 1,
+    "explanation": "Groups enable collaborative node organization in restricted collections and support governance patterns in dbt projects."
+  },
+  {
+    "id": 130,
+    "question": "Which selection expression would run models tagged 'daily' but exclude anything tagged 'experimental'?",
+    "options": [
+      "dbt run --select tag:daily -tag:experimental",
+      "dbt run --select tag:daily --exclude tag:experimental",
+      "dbt run --models tag:daily !tag:experimental",
+      "dbt run --select tag:daily AND NOT tag:experimental"
+    ],
+    "correct": 1,
+    "explanation": "The correct syntax uses --select to include and --exclude to exclude specific selections."
+  },
+  {
+    "id": 131,
+    "question": "Which dbt artifact contains the complete graph of resources and their dependencies?",
+    "options": [
+      "run_results.json",
+      "manifest.json",
+      "catalog.json",
+      "sources.json"
+    ],
+    "correct": 1,
+    "explanation": "manifest.json contains a comprehensive representation of project resources, metadata, and lineage (used by dbt docs and state comparison)."
+  },
+  {
+    "id": 132,
+    "question": "Which artifact is most useful for identifying failed models and their runtime timing?",
+    "options": [
+      "manifest.json",
+      "catalog.json",
+      "run_results.json",
+      "packages.yml"
+    ],
+    "correct": 2,
+    "explanation": "run_results.json logs the results of the most recent dbt invocation including timings and statuses for each resource."
+  },
+  {
+    "id": 133,
+    "question": "What does the selector 'state:modified+' typically do in CI/CD workflows?",
+    "options": [
+      "Runs all models modified in the warehouse",
+      "Runs modified models and their downstream dependencies compared to a previous manifest",
+      "Runs only tests on modified models",
+      "Runs modified macros only"
+    ],
+    "correct": 1,
+    "explanation": "State comparison enables selecting modified nodes by comparing code against a previous manifest and running modified models plus descendants."
+  },
+  {
+    "id": 134,
+    "question": "When should you prefer an 'ephemeral' materialization?",
+    "options": [
+      "When you need the fastest possible query performance",
+      "When you want no database objects created and are okay with logic inlined as CTEs",
+      "When you need persistence for BI tool access",
+      "When you need to support incremental updates"
+    ],
+    "correct": 1,
+    "explanation": "Ephemeral models are compiled as CTEs into dependent models, creating no objects in the warehouse, reducing clutter but potentially increasing query complexity."
+  },
+  {
+    "id": 135,
+    "question": "Which configuration determines directories where models are located in a dbt project?",
+    "options": [
+      "profile",
+      "model-paths",
+      "target-paths",
+      "macro-paths"
+    ],
+    "correct": 1,
+    "explanation": "dbt_project.yml defines directories such as model-paths, seed-paths, test-paths, snapshot-paths, etc."
+  },
+  {
+    "id": 136,
+    "question": "What is the purpose of 'exposures' in dbt?",
+    "options": [
+      "To expose warehouse credentials",
+      "To define downstream uses like dashboards/reports/apps to improve lineage visibility",
+      "To expose macros to other packages",
+      "To expose test failures to alerting systems"
+    ],
+    "correct": 1,
+    "explanation": "Exposures document downstream uses of dbt models (dashboards, reports, applications), improving data product lineage and observability."
+  },
+  {
+    "id": 137,
+    "question": "Which dbt project file is absolutely required for a dbt project to exist?",
+    "options": [
+      "profiles.yml",
+      "packages.yml",
+      "dbt_project.yml",
+      "schema.yml"
+    ],
+    "correct": 2,
+    "explanation": "At a minimum, a dbt project requires the dbt_project.yml project configuration file."
+  },
+  {
+    "id": 138,
+    "question": "What is the dbt 'analysis/' directory intended for?",
+    "options": [
+      "Compiled SQL outputs",
+      "Ad-hoc analytical queries that are not materialized as models",
+      "Tests and assertions",
+      "Snapshot configurations"
+    ],
+    "correct": 1,
+    "explanation": "The analysis directory is for analytical SQL queries that are not materialized as models but can still be version-controlled."
+  },
+  {
+    "id": 139,
+    "question": "Which command runs models, tests, snapshots, and seeds in DAG order?",
+    "options": [
+      "dbt run",
+      "dbt test",
+      "dbt build",
+      "dbt compile"
+    ],
+    "correct": 2,
+    "explanation": "dbt build executes models, tests, snapshots, and seeds in the correct DAG order, providing a comprehensive build command."
+  },
+  {
+    "id": 140,
+    "question": "What is a correct use case for 'dbt run-operation'?",
+    "options": [
+      "Running all models in parallel",
+      "Executing a macro directly for administrative or custom operations",
+      "Deploying dbt Cloud jobs",
+      "Serving dbt documentation"
+    ],
+    "correct": 1,
+    "explanation": "dbt run-operation executes a macro without running any models, useful for administrative tasks or custom operations like database maintenance."
+  },
+  {
+    "id": 141,
+    "question": "Where do you define source freshness thresholds (warn_after/error_after)?",
+    "options": [
+      "dbt_project.yml",
+      "profiles.yml",
+      "sources.yml alongside source definitions",
+      "packages.yml"
+    ],
+    "correct": 2,
+    "explanation": "Source freshness checks are defined in sources.yml files alongside source definitions."
+  },
+  {
+    "id": 142,
+    "question": "Which resource represents static datasets loaded from CSV into your warehouse?",
+    "options": [
+      "Snapshot",
+      "Seed",
+      "Exposure",
+      "Semantic model"
+    ],
+    "correct": 1,
+    "explanation": "Seeds load static CSV files from seeds/ into database tables, useful for reference data."
+  },
+  {
+    "id": 143,
+    "question": "What is the primary value of dbt contracts (contract.enforced: true)?",
+    "options": [
+      "They improve query performance",
+      "They enforce expected schemas/types and fail builds if data types don't match",
+      "They encrypt model outputs",
+      "They automatically generate dashboards"
+    ],
+    "correct": 1,
+    "explanation": "Contracts enforce schema expectations, causing builds to fail when actual columns/types diverge from declared contract, ensuring data quality."
+  },
+  {
+    "id": 144,
+    "question": "What does selecting a model with '+model_name+' do?",
+    "options": [
+      "Selects only the model",
+      "Selects upstream dependencies only",
+      "Selects downstream dependencies only",
+      "Selects upstream dependencies, the model, and downstream dependencies"
+    ],
+    "correct": 3,
+    "explanation": "The + selector on both sides selects the model plus all upstream and downstream dependencies, ensuring the entire dependency chain is executed."
+  },
+  {
+    "id": 145,
+    "question": "In dbt Cloud CI, what's the primary purpose of using state-based selection like 'state:modified+'?",
+    "options": [
+      "To rebuild the entire project faster",
+      "To run only models changed since the last saved state and their downstream dependencies",
+      "To run only upstream staging models",
+      "To skip tests in CI"
+    ],
+    "correct": 1,
+    "explanation": "State-based selection compares the current project manifest to a prior manifest and selects only modified nodes and their dependencies, enabling Slim CI patterns."
+  },
+  {
+    "id": 146,
+    "question": "What does the '--defer' flag do in dbt?",
+    "options": [
+      "Defers job execution to a later time",
+      "Uses production relations for models that are not built in the current run",
+      "Disables compilation for faster execution",
+      "Defers tests until after the run completes"
+    ],
+    "correct": 1,
+    "explanation": "'--defer' tells dbt to resolve references to existing relations from a provided state (often production) when those models are not built in the current environment."
+  },
+  {
+    "id": 147,
+    "question": "In dbt Cloud, which artifact is used for state comparison in CI selection?",
+    "options": [
+      "run_results.json",
+      "catalog.json",
+      "manifest.json",
+      "profiles.yml"
+    ],
+    "correct": 2,
+    "explanation": "State comparison relies on manifest.json, which contains a full graph representation of nodes, configs, and dependencies."
+  },
+  {
+    "id": 148,
+    "question": "In Jinja/dbt, what does the 'execute' flag represent?",
+    "options": [
+      "Whether dbt is running in production",
+      "Whether dbt is executing (run/compile) vs parsing",
+      "Whether dbt is allowed to create tables",
+      "Whether the adapter supports SQL execution"
+    ],
+    "correct": 1,
+    "explanation": "'execute' is false during parsing and true during execution. This is critical for macros using run_query() or logic that must only run during execution."
+  },
+  {
+    "id": 149,
+    "question": "Where can you find the exact query sent to the warehouse when debugging a SQL syntax error?",
+    "options": [
+      "The model .sql file in models/",
+      "The compiled SQL in target/compiled/",
+      "The schema.yml file",
+      "packages.yml"
+    ],
+    "correct": 1,
+    "explanation": "The compiled SQL in target/compiled/ shows the fully-rendered query after Jinja + ref/source resolution, matching what the warehouse executed."
+  },
+  {
+    "id": 150,
+    "question": "What is the purpose of the 'query_comment' configuration?",
+    "options": [
+      "To add comments to query logs",
+      "To append a comment to all executed SQL queries for audit trails",
+      "To comment out problematic queries",
+      "To generate query documentation"
+    ],
+    "correct": 1,
+    "explanation": "query_comment appends a comment to all SQL queries dbt executes, useful for audit trails and identifying dbt-generated queries in database logs."
+  },
+  {
+    "id": 151,
+    "question": "Which incremental strategy is default for Snowflake?",
+    "options": [
+      "merge",
+      "delete+insert",
+      "insert_overwrite",
+      "append"
+    ],
+    "correct": 0,
+    "explanation": "Snowflake's default incremental strategy is 'merge', which uses MERGE statements to update existing rows and insert new ones."
+  },
+  {
+    "id": 152,
+    "question": "What does the 'post-hook' configuration on a test allow?",
+    "options": [
+      "Running SQL after a test completes",
+      "Running cleanup after test failures",
+      "Sending notifications when tests pass",
+      "Archiving test results"
+    ],
+    "correct": 0,
+    "explanation": "Tests support post-hooks that execute SQL after the test runs, useful for cleanup or logging test results."
+  },
+  {
+    "id": 153,
+    "question": "What is the 'dbt list' command used for?",
+    "options": [
+      "Listing database tables",
+      "Listing dbt resources matching selection criteria",
+      "Listing installed packages",
+      "Listing project files"
+    ],
+    "correct": 1,
+    "explanation": "dbt list outputs the names of resources (models, tests, etc.) matching selection criteria, useful for scripting and verification."
+  },
+  {
+    "id": 154,
+    "question": "Which configuration enables column-level lineage in dbt documentation?",
+    "options": [
+      "column_lineage",
+      "persist_docs",
+      "lineage_depth",
+      "It's enabled by default"
+    ],
+    "correct": 3,
+    "explanation": "Column-level lineage is enabled by default in dbt documentation when using ref() and source() functions appropriately."
+  },
+  {
+    "id": 155,
+    "question": "What is the purpose of the 'require-dbt-version' configuration?",
+    "options": [
+      "To specify the required dbt Cloud version",
+      "To enforce a minimum dbt Core version for the project",
+      "To check database version compatibility",
+      "To validate dbt adapter version"
+    ],
+    "correct": 1,
+    "explanation": "require-dbt-version in dbt_project.yml enforces a minimum dbt Core version, preventing runtime errors from version incompatibilities."
+  },
+  {
+    "id": 156,
+    "question": "Which macro is commonly overridden to customize schema naming?",
+    "options": [
+      "generate_schema_name",
+      "custom_schema",
+      "schema_prefix",
+      "target_schema"
+    ],
+    "correct": 0,
+    "explanation": "generate_schema_name macro can be overridden to implement custom schema naming logic based on environment or other factors."
+  },
+  {
+    "id": 157,
+    "question": "What does the 'quoting' configuration control in dbt?",
+    "options": [
+      "How SQL comments are formatted",
+      "Whether identifiers are quoted in generated SQL",
+      "How string literals are quoted",
+      "Quote styles for documentation"
+    ],
+    "correct": 1,
+    "explanation": "The quoting configuration controls whether database/schema/table names are quoted in generated SQL, important for case-sensitive databases."
+  },
+  {
+    "id": 158,
+    "question": "Which test would verify that a column's values are always positive?",
+    "options": [
+      "positive_values",
+      "accepted_values with positive numbers",
+      "custom singular test",
+      "relationships test"
+    ],
+    "correct": 2,
+    "explanation": "A custom singular test is needed to verify values are positive, as there's no built-in generic test for this specific condition."
+  },
+  {
+    "id": 159,
+    "question": "What is the purpose of the 'docs' block in schema.yml?",
+    "options": [
+      "To define which models should have documentation",
+      "To add rich text descriptions with formatting",
+      "To configure documentation generation settings",
+      "To link external documentation"
+    ],
+    "correct": 1,
+    "explanation": "The docs block in YAML allows adding rich text descriptions with formatting (markdown) for models and columns."
+  },
+  {
+    "id": 160,
+    "question": "Which command compiles and runs a model immediately for development testing?",
+    "options": [
+      "dbt run --model model_name",
+      "dbt compile && dbt run",
+      "There's no single command; you use dbt run",
+      "dbt build --fast"
+    ],
+    "correct": 2,
+    "explanation": "dbt run compiles and executes models. For development, you typically run specific models with selection syntax."
+  },
+  {
+    "id": 161,
+    "question": "What does the 'error_if' configuration do in incremental models?",
+    "options": [
+      "Raises an error if incremental logic fails",
+      "Provides conditional logic for error handling",
+      "Specifies conditions under which the incremental model should fail",
+      "Controls error messaging"
+    ],
+    "correct": 2,
+    "explanation": "error_if allows specifying conditions (like 'no_new_data') under which an incremental model should fail rather than run empty."
+  },
+  {
+    "id": 162,
+    "question": "Which dbt feature helps manage environment-specific configurations?",
+    "options": [
+      "target.name variable",
+      "env_var() function",
+      "profiles.yml environments",
+      "All of the above"
+    ],
+    "correct": 3,
+    "explanation": "dbt supports environment-specific configurations through target.name, env_var(), and profiles.yml environments."
+  },
+  {
+    "id": 163,
+    "question": "What is the purpose of the 'adapter.dispatch' macro pattern?",
+    "options": [
+      "To dispatch jobs to different databases",
+      "To provide database-specific implementations of macros",
+      "To distribute query processing",
+      "To dispatch alerts"
+    ],
+    "correct": 1,
+    "explanation": "adapter.dispatch() allows writing macros with database-specific implementations, enabling cross-database compatibility in packages."
+  },
+  {
+    "id": 164,
+    "question": "Which configuration would you use to cluster a BigQuery table?",
+    "options": [
+      "cluster_by",
+      "clustering",
+      "cluster_key",
+      "clustered_by"
+    ],
+    "correct": 0,
+    "explanation": "In BigQuery, cluster_by specifies columns for table clustering to improve query performance and reduce costs."
+  },
+  {
+    "id": 165,
+    "question": "What does the 'full_refresh' global flag do?",
+    "options": [
+      "Refreshes all seeds",
+      "Forces all incremental models to rebuild completely",
+      "Clears the target directory",
+      "Updates all documentation"
+    ],
+    "correct": 1,
+    "explanation": "The --full-refresh flag forces all incremental models in the run to rebuild from scratch, ignoring incremental logic."
+  },
+  {
+    "id": 166,
+    "question": "Which directory contains custom generic tests?",
+    "options": [
+      "tests/generic/",
+      "macros/tests/",
+      "models/tests/",
+      "tests/custom/"
+    ],
+    "correct": 0,
+    "explanation": "Custom generic tests are stored as macros in the tests/generic/ directory."
+  },
+  {
+    "id": 167,
+    "question": "What is the purpose of the 'invocation_id' variable?",
+    "options": [
+      "Unique ID for each dbt invocation",
+      "ID for model invocation order",
+      "Database connection ID",
+      "User session ID"
+    ],
+    "correct": 0,
+    "explanation": "invocation_id is a unique identifier for each dbt invocation, useful for logging and tracing execution across systems."
+  },
+  {
+    "id": 168,
+    "question": "Which test ensures referential integrity between two tables?",
+    "options": [
+      "foreign_key",
+      "relationships",
+      "referential_integrity",
+      "key_constraint"
+    ],
+    "correct": 1,
+    "explanation": "The relationships test verifies referential integrity by checking that values in a column exist in another table's column."
+  },
+  {
+    "id": 169,
+    "question": "What does the 'load_rows' configuration do for seeds?",
+    "options": [
+      "Limits rows loaded during development",
+      "Specifies batch size for loading",
+      "Controls whether rows are loaded",
+      "Sets row count expectations"
+    ],
+    "correct": 0,
+    "explanation": "load_rows: N in seed configuration limits the number of rows loaded during development, speeding up iterations."
+  },
+  {
+    "id": 170,
+    "question": "Which Jinja function checks if a relation exists?",
+    "options": [
+      "adapter.relation_exists()",
+      "check_relation()",
+      "relation.exists()",
+      "exists(relation)"
+    ],
+    "correct": 0,
+    "explanation": "adapter.relation_exists() checks if a database relation (table/view) exists, useful for conditional logic in macros."
+  },
+  {
+    "id": 171,
+    "question": "What is the purpose of the 'strategy' config in snapshots?",
+    "options": [
+      "Determines how to handle snapshot failures",
+      "Defines the method for detecting changes (timestamp or check)",
+      "Specifies backup strategy",
+      "Controls snapshot performance"
+    ],
+    "correct": 1,
+    "explanation": "The strategy config defines whether snapshots use timestamp or check methods to detect changes in source data."
+  },
+  {
+    "id": 172,
+    "question": "Which dbt command validates source freshness?",
+    "options": [
+      "dbt source freshness",
+      "dbt freshness check",
+      "dbt check freshness",
+      "dbt validate sources"
+    ],
+    "correct": 0,
+    "explanation": "dbt source freshness checks if source data has been updated recently based on configured freshness thresholds."
+  },
+  {
+    "id": 173,
+    "question": "What does the 'on-run-start' configuration do?",
+    "options": [
+      "Runs SQL at the start of each model",
+      "Executes SQL at the beginning of a dbt run",
+      "Starts database connections",
+      "Initializes the run environment"
+    ],
+    "correct": 1,
+    "explanation": "on-run-start executes SQL statements at the beginning of a dbt run, useful for session setup or logging."
+  },
+  {
+    "id": 174,
+    "question": "Which configuration controls retry logic for failed models?",
+    "options": [
+      "retry",
+      "retry_failed",
+      "There's no built-in retry configuration",
+      "retry_policy"
+    ],
+    "correct": 2,
+    "explanation": "dbt doesn't have built-in retry configuration; use the dbt retry command or external orchestration for retries."
+  },
+  {
+    "id": 175,
+    "question": "What is the purpose of the 'adapter.get_columns_in_relation' macro?",
+    "options": [
+      "Gets column names from a relation",
+      "Retrieves column metadata from the database",
+      "Lists all columns in the project",
+      "Finds relationships between columns"
+    ],
+    "correct": 1,
+    "explanation": "adapter.get_columns_in_relation() retrieves column metadata (name, type, etc.) from an existing database relation."
+  },
+  {
+    "id": 176,
+    "question": "Which dbt feature enables cross-database references?",
+    "options": [
+      "cross_db_ref",
+      "database parameter in ref()",
+      "dbt handles it automatically",
+      "external references"
+    ],
+    "correct": 2,
+    "explanation": "dbt automatically handles cross-database references when databases are configured in the profile and source/model definitions."
+  },
+  {
+    "id": 177,
+    "question": "What does the 'prepend' modifier do in model selection?",
+    "options": [
+      "Prepends text to model names",
+      "Selects models in dependency order",
+      "Adds prefixes to compiled SQL",
+      "Prepends hooks to models"
+    ],
+    "correct": 1,
+    "explanation": "The @ operator (e.g., @model_name) selects models in dependency order, useful for ensuring upstream models run first."
+  },
+  {
+    "id": 178,
+    "question": "Which configuration sets the location of BigQuery datasets?",
+    "options": [
+      "location",
+      "dataset_location",
+      "bigquery_location",
+      "region"
+    ],
+    "correct": 0,
+    "explanation": "In BigQuery, the location configuration sets the geographic location for datasets (e.g., US, EU, asia-northeast1)."
+  },
+  {
+    "id": 179,
+    "question": "What is the purpose of the 'bind' parameter in Redshift?",
+    "options": [
+      "Binds tables to clusters",
+      "Controls connection binding",
+      "Sets search path for models",
+      "Binds models to schemas"
+    ],
+    "correct": 2,
+    "explanation": "In Redshift, bind: false prevents dbt from setting the search_path, useful when you want explicit schema references."
+  },
+  {
+    "id": 180,
+    "question": "Which dbt Cloud feature enables PR-based development environments?",
+    "options": [
+      "Development environments",
+      "PR reviews",
+      "CI jobs",
+      "Deferral"
+    ],
+    "correct": 0,
+    "explanation": "dbt Cloud Development Environments create isolated environments for PRs, allowing safe testing of changes."
+  },
+  {
+    "id": 181,
+    "question": "What does the 'fail_calc' configuration do in tests?",
+    "options": [
+      "Calculates failure rates",
+      "Specifies custom calculation for test failures",
+      "Controls whether failures are calculated",
+      "No such configuration exists"
+    ],
+    "correct": 3,
+    "explanation": "There is no fail_calc configuration in dbt tests. Test failures are determined by returned rows in test queries."
+  },
+  {
+    "id": 182,
+    "question": "Which macro helps generate date spines for date dimensions?",
+    "options": [
+      "dbt_utils.date_spine",
+      "date_range",
+      "generate_dates",
+      "date_dimension"
+    ],
+    "correct": 0,
+    "explanation": "dbt_utils.date_spine() generates a series of dates between specified start and end dates, useful for creating date dimension tables."
+  },
+  {
+    "id": 183,
+    "question": "What is the purpose of the 'render' configuration in models?",
+    "options": [
+      "Controls Jinja rendering",
+      "No such configuration exists",
+      "Renders documentation",
+      "Controls SQL compilation"
+    ],
+    "correct": 1,
+    "explanation": "There is no 'render' configuration in dbt models. Jinja rendering happens automatically during compilation."
+  },
+  {
+    "id": 184,
+    "question": "Which dbt package provides expectations testing similar to Great Expectations?",
+    "options": [
+      "dbt_expectations",
+      "dbt_testing",
+      "dbt_assert",
+      "dbt_quality"
+    ],
+    "correct": 0,
+    "explanation": "dbt_expectations provides Great Expectations-style testing macros for dbt."
+  },
+  {
+    "id": 185,
+    "question": "What does the 'as_column' parameter do in metric definitions?",
+    "options": [
+      "Defines metrics as column references",
+      "Specifies how metrics are displayed",
+      "No such parameter exists",
+      "Controls metric aggregation"
+    ],
+    "correct": 2,
+    "explanation": "There is no 'as_column' parameter in dbt metric definitions. Metrics are defined with type, model, and calculation parameters."
+  },
+  {
+    "id": 186,
+    "question": "Which configuration controls whether a model is included in documentation?",
+    "options": [
+      "docs_include",
+      "include_in_docs",
+      "No specific configuration; all models are included",
+      "documentation"
+    ],
+    "correct": 2,
+    "explanation": "All models are included in documentation by default. You can exclude models by not documenting them in schema.yml."
+  },
+  {
+    "id": 187,
+    "question": "What is the purpose of the 'validate_sql' configuration?",
+    "options": [
+      "Validates SQL syntax before execution",
+      "No such configuration exists",
+      "Validates SQL against a schema",
+      "Checks SQL security"
+    ],
+    "correct": 1,
+    "explanation": "There is no 'validate_sql' configuration in dbt. SQL validation happens during compilation."
+  },
+  {
+    "id": 188,
+    "question": "Which dbt feature enables dynamic SQL generation based on database metadata?",
+    "options": [
+      "Dynamic models",
+      "Jinja templating with adapter functions",
+      "SQL generation macros",
+      "All of the above"
+    ],
+    "correct": 3,
+    "explanation": "dbt enables dynamic SQL through Jinja templating, adapter functions, and custom macros that inspect database metadata."
+  },
+  {
+    "id": 189,
+    "question": "What does the 'run_cache' configuration control?",
+    "options": [
+      "Caching of run results",
+      "No such configuration exists",
+      "Query result caching",
+      "Compilation caching"
+    ],
+    "correct": 1,
+    "explanation": "There is no 'run_cache' configuration in dbt. Caching is handled by the database or external systems."
+  },
+  {
+    "id": 190,
+    "question": "Which command shows the execution plan without running models?",
+    "options": [
+      "dbt plan",
+      "dbt compile --dry-run",
+      "dbt parse",
+      "dbt ls --plan"
+    ],
+    "correct": 0,
+    "explanation": "dbt plan (or dbt parse) shows what would be executed without actually running models."
+  },
+  {
+    "id": 191,
+    "question": "What is the purpose of the 'target_database' macro?",
+    "options": [
+      "Specifies target database for deployment",
+      "Can be overridden to customize database naming",
+      "Sets the active database connection",
+      "Defines test database targets"
+    ],
+    "correct": 1,
+    "explanation": "generate_database_name macro (often called target_database) can be overridden to implement custom database naming logic."
+  },
+  {
+    "id": 192,
+    "question": "Which dbt feature helps manage data lineage across multiple projects?",
+    "options": [
+      "dbt Mesh",
+      "Cross-project ref()",
+      "External references",
+      "All of the above"
+    ],
+    "correct": 3,
+    "explanation": "dbt Mesh enables managing data lineage across multiple projects through cross-project references and coordinated dependencies."
+  },
+  {
+    "id": 193,
+    "question": "What does the 'resource_type' variable contain in hooks?",
+    "options": [
+      "Type of resource being executed",
+      "Database resource type",
+      "Type of hook being run",
+      "Resource category"
+    ],
+    "correct": 0,
+    "explanation": "In hooks, resource_type indicates what type of resource (model, test, snapshot, etc.) is being executed."
+  },
+  {
+    "id": 194,
+    "question": "Which configuration enables query cancellation on timeout?",
+    "options": [
+      "query_timeout",
+      "cancel_on_timeout",
+      "No built-in configuration; use database settings",
+      "timeout_action"
+    ],
+    "correct": 2,
+    "explanation": "dbt doesn't have built-in query cancellation; configure timeouts at the database level or use orchestrator features."
+  },
+  {
+    "id": 195,
+    "question": "What is the purpose of the 'adapter.execute' macro?",
+    "options": [
+      "Executes arbitrary SQL",
+      "Runs dbt commands",
+      "Executes model compilation",
+      "Runs adapter-specific operations"
+    ],
+    "correct": 0,
+    "explanation": "adapter.execute() executes arbitrary SQL strings, useful in macros for database operations outside model execution."
+  },
+  {
+    "id": 196,
+    "question": "Which dbt package provides audit helper macros?",
+    "options": [
+      "dbt_audit_helper",
+      "dbt_utils (contains audit helpers)",
+      "dbt_audit",
+      "Both 1 and 2"
+    ],
+    "correct": 3,
+    "explanation": "dbt_audit_helper is a dedicated package, and dbt_utils also contains audit helper macros like compare_relations."
+  },
+  {
+    "id": 197,
+    "question": "What does the 'threads' configuration control?",
+    "options": [
+      "Number of concurrent models dbt runs",
+      "Database connection threads",
+      "Jinja rendering threads",
+      "Test execution threads"
+    ],
+    "correct": 0,
+    "explanation": "threads controls the number of concurrent models dbt executes in parallel during a run."
+  },
+  {
+    "id": 198,
+    "question": "Which command installs all dependencies including packages?",
+    "options": [
+      "dbt install",
+      "dbt deps",
+      "dbt init --deps",
+      "pip install -r requirements.txt"
+    ],
+    "correct": 1,
+    "explanation": "dbt deps installs packages listed in packages.yml into the dbt_packages directory."
+  },
+  {
+    "id": 199,
+    "question": "What is the purpose of the 'adapter.load_relation' macro?",
+    "options": [
+      "Loads relation metadata",
+      "Creates a relation object from a string",
+      "Loads data into a relation",
+      "Establishes relation connections"
+    ],
+    "correct": 1,
+    "explanation": "adapter.load_relation() creates a relation object from database/schema/identifier strings, useful for dynamic SQL."
+  },
+  {
+    "id": 200,
+    "question": "Which configuration enables zero-copy cloning in Snowflake?",
+    "options": [
+      "clone",
+      "clone_from",
+      "No built-in configuration; use SQL in hooks",
+      "zero_copy"
+    ],
+    "correct": 2,
+    "explanation": "dbt doesn't have built-in zero-copy cloning; implement via SQL in pre-hooks or custom operations."
+  },
+  {
+    "id": 201,
+    "question": "What does the 'require_ssl' configuration do?",
+    "options": [
+      "Requires SSL for database connections",
+      "No such configuration in dbt",
+      "Requires SSL for dbt Cloud",
+      "Enforces SSL in generated URLs"
+    ],
+    "correct": 1,
+    "explanation": "SSL configuration is handled in profiles.yml database connection settings, not as a separate require_ssl config."
+  },
+  {
+    "id": 202,
+    "question": "Which dbt feature enables data quality monitoring over time?",
+    "options": [
+      "Test storage with store_failures",
+      "dbt expectations package",
+      "Snapshot-based quality tracking",
+      "All of the above"
+    ],
+    "correct": 3,
+    "explanation": "dbt supports data quality monitoring through stored test failures, expectations packages, and snapshot-based tracking of quality metrics."
+  },
+  {
+    "id": 203,
+    "question": "What is the purpose of the 'adapter.dispatch' return value?",
+    "options": [
+      "Returns the dispatched macro name",
+      "Returns the database-specific implementation",
+      "Returns dispatch status",
+      "Returns adapter type"
+    ],
+    "correct": 1,
+    "explanation": "adapter.dispatch() returns the appropriate database-specific macro implementation based on the active adapter."
+  },
+  {
+    "id": 204,
+    "question": "Which configuration controls model execution order beyond dependencies?",
+    "options": [
+      "priority",
+      "order",
+      "sequence",
+      "dbt determines order automatically"
+    ],
+    "correct": 3,
+    "explanation": "dbt determines execution order automatically based on the DAG from ref() and source() calls; no manual ordering config."
+  },
+  {
+    "id": 205,
+    "question": "What does the 'run_limit' configuration do?",
+    "options": [
+      "Limits number of models in a run",
+      "No such configuration exists",
+      "Limits runtime duration",
+      "Limits rows processed"
+    ],
+    "correct": 1,
+    "explanation": "There is no 'run_limit' configuration. Use selection syntax to limit which models run."
+  },
+  {
+    "id": 206,
+    "question": "Which dbt package provides codegen macros for scaffolding?",
+    "options": [
+      "dbt_codegen",
+      "dbt_utils (contains codegen)",
+      "dbt_scaffold",
+      "Both 1 and 2"
+    ],
+    "correct": 3,
+    "explanation": "dbt_codegen is a dedicated package, and dbt_utils also contains code generation macros like generate_base_model."
+  },
+  {
+    "id": 207,
+    "question": "What is the purpose of the 'adapter.get_missing_columns' macro?",
+    "options": [
+      "Finds columns missing from a relation",
+      "Identifies schema drift",
+      "Compares expected vs actual columns",
+      "All of the above"
+    ],
+    "correct": 3,
+    "explanation": "adapter.get_missing_columns() compares two relations and returns columns missing from one, useful for schema drift detection."
+  },
+  {
+    "id": 208,
+    "question": "Which configuration enables change data capture (CDC) patterns?",
+    "options": [
+      "cdc",
+      "change_data_capture",
+      "Use incremental models with unique_key",
+      "snapshots"
+    ],
+    "correct": 2,
+    "explanation": "Incremental models with unique_key support CDC patterns by updating existing records based on change detection."
+  },
+  {
+    "id": 209,
+    "question": "What does the 'run_eagerly' configuration do?",
+    "options": [
+      "Runs models immediately without queueing",
+      "No such configuration exists",
+      "Executes hooks eagerly",
+      "Runs tests during model execution"
+    ],
+    "correct": 1,
+    "explanation": "There is no 'run_eagerly' configuration. dbt executes models based on DAG dependencies."
+  },
+  {
+    "id": 210,
+    "question": "Which dbt feature enables integration with external orchestration tools?",
+    "options": [
+      "Webhooks",
+      "API endpoints",
+      "CLI interface and artifacts",
+      "All of the above"
+    ],
+    "correct": 3,
+    "explanation": "dbt integrates with orchestrators via CLI, webhooks (dbt Cloud), API (dbt Cloud), and artifacts (manifest.json, run_results.json)."
+  },
+  {
+    "id": 211,
+    "question": "What is the purpose of the 'adapter.expand_target_column_types' macro?",
+    "options": [
+      "Expands column data types",
+      "Handles schema evolution in incremental models",
+      "Converts data types",
+      "No such macro exists"
+    ],
+    "correct": 1,
+    "explanation": "adapter.expand_target_column_types() is used internally by dbt for schema evolution when on_schema_change is configured."
+  },
+  {
+    "id": 212,
+    "question": "Which configuration controls whether seeds are loaded as full refresh?",
+    "options": [
+      "full_refresh_seeds",
+      "seed_full_refresh",
+      "Seeds are always full refresh",
+      "Seeds are never full refresh"
+    ],
+    "correct": 2,
+    "explanation": "Seeds are always loaded with full refresh semantics (truncate and reload) when they change."
+  },
+  {
+    "id": 213,
+    "question": "What does the 'validate' command check?",
+    "options": [
+      "Data validation rules",
+      "Project configuration and file syntax",
+      "Database connectivity only",
+      "Test definitions"
+    ],
+    "correct": 1,
+    "explanation": "dbt validate checks project configuration, YAML syntax, and SQL compilation without executing models."
+  },
+  {
+    "id": 214,
+    "question": "Which dbt package provides integration with data catalogs?",
+    "options": [
+      "dbt_catalog",
+      "dbt_metadata",
+      "Various vendor-specific packages",
+      "No such packages exist"
+    ],
+    "correct": 2,
+    "explanation": "Vendor-specific packages exist for integration with data catalogs like AWS Glue, Alation, Collibra, etc."
+  },
+  {
+    "id": 215,
+    "question": "What is the purpose of the 'run_started_at' variable?",
+    "options": [
+      "Timestamp when the run started",
+      "When the model started executing",
+      "Start time of dbt process",
+      "All of the above"
+    ],
+    "correct": 0,
+    "explanation": "run_started_at is a timestamp variable available during execution indicating when the dbt run started."
+  },
+  {
+    "id": 216,
+    "question": "Which configuration enables compression in BigQuery tables?",
+    "options": [
+      "compression",
+      "bigquery_compression",
+      "No configuration; BigQuery handles automatically",
+      "compress_as"
+    ],
+    "correct": 2,
+    "explanation": "BigQuery handles compression automatically; no dbt configuration is needed or available for compression."
+  },
+  {
+    "id": 217,
+    "question": "What does the 'adapter.get_relation' macro do?",
+    "options": [
+      "Gets metadata for a relation",
+      "Creates a relation object",
+      "Retrieves relation from database",
+      "All of the above"
+    ],
+    "correct": 3,
+    "explanation": "adapter.get_relation() retrieves relation metadata from the database and returns a relation object."
+  },
+  {
+    "id": 218,
+    "question": "Which dbt feature enables A/B testing of model changes?",
+    "options": [
+      "Model versions",
+      "Branch development",
+      "Shadow models",
+      "All of the above"
+    ],
+    "correct": 3,
+    "explanation": "dbt supports A/B testing through model versions, branch development (dbt Cloud), and shadow/model comparison techniques."
+  },
+  {
+    "id": 219,
+    "question": "What is the purpose of the 'encoding' configuration for seeds?",
+    "options": [
+      "Sets character encoding for CSV files",
+      "No such configuration exists",
+      "Configures database encoding",
+      "Sets file encoding for upload"
+    ],
+    "correct": 1,
+    "explanation": "There is no 'encoding' configuration for seeds. CSV encoding is typically UTF-8."
+  },
+  {
+    "id": 220,
+    "question": "Which command shows the order models will execute?",
+    "options": [
+      "dbt dag",
+      "dbt ls --output json",
+      "dbt compile --show-order",
+      "Check the manifest.json"
+    ],
+    "correct": 3,
+    "explanation": "The manifest.json file contains the full DAG with execution order information."
+  },
+  {
+    "id": 221,
+    "question": "What does the 'quote_identifiers' configuration do?",
+    "options": [
+      "Controls quoting in SQL identifiers",
+      "No such configuration; use 'quoting'",
+      "Adds quotes to all identifiers",
+      "Escapes identifier quotes"
+    ],
+    "correct": 1,
+    "explanation": "Use the 'quoting' configuration, not 'quote_identifiers', to control identifier quoting."
+  },
+  {
+    "id": 222,
+    "question": "Which dbt package provides Python models for pandas/Spark?",
+    "options": [
+      "dbt_python",
+      "dbt_spark",
+      "dbt's built-in Python model support",
+      "dbt_extensions"
+    ],
+    "correct": 2,
+    "explanation": "dbt has built-in Python model support for pandas (via DataFrame) and Spark execution."
+  },
+  {
+    "id": 223,
+    "question": "What is the purpose of the 'adapter.run_query' macro?",
+    "options": [
+      "Executes a query and returns results",
+      "Runs models sequentially",
+      "Executes dbt operations",
+      "Runs SQL from files"
+    ],
+    "correct": 0,
+    "explanation": "adapter.run_query() executes SQL and returns results as an Agate table, useful for dynamic SQL in macros."
+  },
+  {
+    "id": 224,
+    "question": "Which configuration enables time travel in Snowflake?",
+    "options": [
+      "time_travel",
+      "snowflake_time_travel",
+      "No dbt configuration; use SQL directly",
+      "historical_data"
+    ],
+    "correct": 2,
+    "explanation": "Time travel is a Snowflake feature accessed via SQL, not through dbt configuration."
+  },
+  {
+    "id": 225,
+    "question": "What does the 'require_explicit_grants' configuration do?",
+    "options": [
+      "Requires explicit grant statements",
+      "No such configuration exists",
+      "Validates grant permissions",
+      "Forces grant configuration"
+    ],
+    "correct": 1,
+    "explanation": "There is no 'require_explicit_grants' configuration. Use the 'grant' configuration to manage permissions."
+  }
+]
