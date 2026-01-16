@@ -2346,7 +2346,7 @@
       "dbt_audit_helper",
       "dbt_utils (contains audit helpers)",
       "dbt_audit",
-      "Both 1 and 2"
+      "Both {{0}} and {{1}}"
     ],
     "correct": 3,
     "explanation": "dbt_audit_helper is a dedicated package, and dbt_utils also contains audit helper macros like compare_relations."
@@ -2610,7 +2610,7 @@
       "Model versions",
       "Branch development",
       "Shadow models",
-      "All of the above"
+      "All of {{0}}, {{1}}, and {{2}}"
     ],
     "correct": 3,
     "explanation": "dbt supports A/B testing through model versions, branch development (dbt Cloud), and shadow/model comparison techniques."
